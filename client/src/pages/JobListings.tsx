@@ -27,8 +27,8 @@ export default function JobListings() {
     page,
     perPage: 9,
     search: search || undefined,
-    sport: sport || undefined,
-    country: country || undefined,
+    sport: sport && sport !== "all" ? sport : undefined,
+    country: country && country !== "all" ? country : undefined,
   });
 
   const handleSearch = () => {
@@ -60,7 +60,7 @@ export default function JobListings() {
                     <SelectValue placeholder="Sport - Any -" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Any</SelectItem>
+                    <SelectItem value="all">Any</SelectItem>
                     {WATERSPORT_ACTIVITIES.map((activity) => (
                       <SelectItem key={activity} value={activity}>
                         {activity}
@@ -73,7 +73,7 @@ export default function JobListings() {
                     <SelectValue placeholder="Country - Any -" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Any</SelectItem>
+                    <SelectItem value="all">Any</SelectItem>
                     {countriesData?.map((c) => (
                       <SelectItem key={c} value={c}>
                         {c}
@@ -112,8 +112,8 @@ export default function JobListings() {
                 className="mt-4"
                 onClick={() => {
                   setSearch("");
-                  setSport("");
-                  setCountry("");
+                  setSport("all");
+                  setCountry("all");
                   setPage(1);
                 }}
               >

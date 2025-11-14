@@ -62,3 +62,7 @@
 - [x] Create seed data for development
 - [ ] Final testing and bug fixes
 - [ ] Save checkpoint for deployment
+
+
+## Bug Fixes
+- [x] Fix Select.Item empty value error in JobListings page (sport/country filters)
