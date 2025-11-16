@@ -1,0 +1,1 @@
+ALTER TABLE `jobs` ADD `deleted` boolean DEFAULT false NOT NULL;

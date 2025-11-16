@@ -160,7 +160,7 @@ export async function getJobById(id: number) {
   const db = await getDb();
   if (!db) return undefined;
 
-  const result = await db.select().from(jobs).where(eq(jobs.id, id)).limit(1);
+  const result = await db.select().from(jobs).where(and(eq(jobs.id, id), eq(jobs.deleted, false))).limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
@@ -168,7 +168,7 @@ export async function getJobBySlug(slug: string) {
   const db = await getDb();
   if (!db) return undefined;
 
-  const result = await db.select().from(jobs).where(eq(jobs.slug, slug)).limit(1);
+  const result = await db.select().from(jobs).where(and(eq(jobs.slug, slug), eq(jobs.deleted, false))).limit(1);
   return result.length > 0 ? result[0] : undefined;
 }
 
@@ -190,6 +190,9 @@ export async function getJobs(filters: {
 
   let query = db.select().from(jobs);
   const conditions = [];
+
+  // Always exclude deleted jobs
+  conditions.push(eq(jobs.deleted, false));
 
   if (filters.status) {
     conditions.push(eq(jobs.status, filters.status as any));
@@ -273,6 +276,15 @@ export async function deleteJob(id: number) {
   if (!db) throw new Error("Database not available");
 
   await db.delete(jobs).where(eq(jobs.id, id));
+}
+
+export async function softDeleteJobs(ids: number[]) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  for (const id of ids) {
+    await db.update(jobs).set({ deleted: true }).where(eq(jobs.id, id));
+  }
 }
 
 export async function incrementJobViewCount(id: number) {

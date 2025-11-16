@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, double } from "drizzle-orm/mysql-core";
+import { boolean, double, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -69,9 +69,10 @@ export const jobs = mysqlTable("jobs", {
   qualifications: text("qualifications"),
   imageUrl: text("imageUrl"),
   pdfUrl: text("pdfUrl"),
-  status: mysqlEnum("status", ["active", "inactive", "draft"]).default("active").notNull(),
-  viewCount: int("viewCount").default(0).notNull(),
   slug: varchar("slug", { length: 255 }).notNull(),
+  status: mysqlEnum("status", ["active", "inactive", "draft"]).default("active").notNull(),
+  deleted: boolean("deleted").default(false).notNull(),
+  viewCount: int("viewCount").default(0).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

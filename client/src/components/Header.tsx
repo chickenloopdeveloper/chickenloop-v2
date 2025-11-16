@@ -49,6 +49,9 @@ export default function Header() {
                     <Link href="/post-job">
                       <a className="text-gray-700 hover:text-blue-600 font-medium">Post Job</a>
                     </Link>
+                    <Link href="/my-jobs">
+                      <a className="text-gray-700 hover:text-blue-600 font-medium">My Jobs</a>
+                    </Link>
                     <Link href="/recruiter-dashboard">
                       <a className="text-gray-700 hover:text-blue-600 font-medium">Dashboard</a>
                     </Link>

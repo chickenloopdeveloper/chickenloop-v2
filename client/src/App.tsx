@@ -14,6 +14,7 @@ import CompanyProfile from "./pages/CompanyProfile";
 import PostResume from "./pages/PostResume";
 import Contact from "./pages/Contact";
 import SearchResumes from "./pages/SearchResumes";
+import MyJobs from "./pages/MyJobs";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/job/:slug" component={JobDetail} />
       <Route path="/post-job" component={PostJob} />
       <Route path="/recruiter-dashboard" component={RecruiterDashboard} />
+      <Route path="/my-jobs" component={MyJobs} />
       <Route path="/profile" component={UserProfile} />
       <Route path="/company/:id" component={CompanyProfile} />
       <Route path="/post-resume" component={PostResume} />

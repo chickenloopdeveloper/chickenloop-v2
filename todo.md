@@ -66,3 +66,13 @@
 
 ## Bug Fixes
 - [x] Fix Select.Item empty value error in JobListings page (sport/country filters)
+
+
+## New Features - Job Management
+- [x] Add 'deleted' flag to jobs table schema
+- [x] Update database queries to filter out deleted jobs
+- [x] Create "My Jobs" page for recruiters
+- [x] Add job selection checkboxes
+- [x] Add bulk delete button
+- [x] Implement soft delete (mark as deleted, not remove from DB)
+- [x] Update job listings to exclude deleted jobs

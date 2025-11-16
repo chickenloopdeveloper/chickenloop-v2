@@ -357,13 +357,34 @@ export const appRouter = router({
         return { success: true };
       }),
 
+    softDelete: protectedProcedure
+      .input(z.object({ ids: z.array(z.number()) }))
+      .mutation(async ({ ctx, input }) => {
+        // Verify all jobs belong to the user
+        const company = await db.getCompanyByUserId(ctx.user.id);
+        if (!company) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "No company found" });
+        }
+
+        for (const id of input.ids) {
+          const job = await db.getJobById(id);
+          if (!job || job.companyId !== company.id) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "Not authorized to delete this job" });
+          }
+        }
+
+        // Soft delete all jobs
+        await db.softDeleteJobs(input.ids);
+        return { success: true, count: input.ids.length };
+      }),
+
     myJobs: protectedProcedure.query(async ({ ctx }) => {
       const company = await db.getCompanyByUserId(ctx.user.id);
       if (!company) {
         return { jobs: [], total: 0 };
       }
 
-      const result = await db.getJobs({ companyId: company.id, status: undefined });
+      const result = await db.getJobs({ companyId: company.id, status: undefined, perPage: 1000 });
       
       const enrichedJobs = result.jobs.map((job: any) => ({
         ...job,

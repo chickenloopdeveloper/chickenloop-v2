@@ -15,6 +15,13 @@
       "when": 1763161963064,
       "tag": "0001_happy_shatterstar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1763280928144,
+      "tag": "0002_dizzy_morgan_stark",
+      "breakpoints": true
     }
   ]
 }
